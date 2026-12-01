@@ -85,3 +85,7 @@ qbittorrent:
 	sudo cp .files/qbittorrent-nox/qbittorrent-nox.service /etc/systemd/system/qbittorrent-nox.service
 	sudo systemctl enable qbittorrent-nox
 	@$(MESSAGE) success 'qBitTorrent daemon configured successfully'
+
+fzf:
+	sudo apt install fzf
+	fzf --bash > ~/.bash_config_fzf

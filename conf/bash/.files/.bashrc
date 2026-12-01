@@ -88,7 +88,7 @@ fi
 
 # Custom completions
 if ! shopt -oq posix; then
-    for custom_completion_file in ~/.bash_completion_*; do
+    for custom_completion_file in ~/.bash_completion_* ~/.bash_config_*; do
         if [ -f "$custom_completion_file" ] && [ -r "$custom_completion_file" ]; then
             . "$custom_completion_file"
         fi
