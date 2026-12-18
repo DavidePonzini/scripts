@@ -18,6 +18,9 @@ MESSAGE=$(VENV_BIN)/python -m dav_tools.messages
 common:
 	sudo apt install ubuntu-restricted-extras vlc htop gnome-shell-extension-manager dialog
 
+network:
+	sudo apt install nmap traceroute
+
 nginx:
 	sudo apt install nginx -y
 	@$(MESSAGE) success 'Installed Nginx'
