@@ -28,5 +28,5 @@ This repository contains a variety of scripts developed to automate and simplify
     ```
 3. Create the Python venv:
     ```bash
-   make venv
+   make .venv
     ```
