@@ -1,6 +1,9 @@
 #!/usr/bin/env python
 
 import platform
+import shutil
+
+from docker_pull import pull_images
 
 from dav_tools import commands, messages, requirements, argument_parser, ArgumentAction
 
@@ -63,6 +66,12 @@ if __name__ == '__main__':
     argument_parser.set_description('Performs a full pc update')
     # argument_parser.add_argument('--python', help='update python package manager', action=ArgumentAction.BOOLEAN_OPTIONAL, default=True)
 
+    argument_parser.add_argument(
+        '--docker', help='pull Docker images after system updates',
+        action=ArgumentAction.BOOLEAN_OPTIONAL, default=True,
+    )
+    args = argument_parser.args
+
     requirements.require(root=True, os=['Linux', 'Windows'])
 
     # if(argument_parser.args.python):
@@ -72,4 +81,7 @@ if __name__ == '__main__':
         run_update(update_linux)
     elif platform.system() == 'Windows':
         run_update(update_windows)
-    
+
+    if args.docker and shutil.which('docker'):
+        messages.info('Pulling Docker images...')
+        run_update(pull_images)
